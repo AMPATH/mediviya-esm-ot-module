@@ -37,6 +37,8 @@
   "block-ot-time-info": "You can block operation theatre time for a Surgeon and can arrange multiple surgeries into this block.",
   "step-one-surgical-block": "Step 1 - Create surgical block",
   "select-surgeon": "Select Surgeon",
+  "searchSurgeon": "Search for a surgeon",
+  "searchProvider": "Search for a provider",
   "select-location": "Select Location",
   "location": "Location",
   "start-date-time": "Start Date-Time",
