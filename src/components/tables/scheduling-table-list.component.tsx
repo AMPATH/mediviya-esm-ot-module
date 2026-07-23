@@ -1,4 +1,4 @@
-import React, { ReactElement, useMemo } from 'react';
+import React, { type ReactElement, useMemo } from 'react';
 import { isDesktop, navigate, showModal, showSnackbar, useLayoutType } from '@openmrs/esm-framework';
 import { useTranslation } from 'react-i18next';
 import {
@@ -19,7 +19,7 @@ import {
 } from '@carbon/react';
 
 import { useProviders } from '../../hooks/useProviders';
-import { AddActualTimeModalPayload, IFilters, ISurgicalBlock } from '../../utils/types';
+import { type AddActualTimeModalPayload, type IFilters, type ISurgicalBlock } from '../../utils/types';
 import { useSurgicalBlocks } from '../../hooks/useSurgicalBlocks';
 import { PeriodEnum } from '../../utils/constants';
 import { filterSurgicalBlocks } from '../../utils/schedulingFilters';

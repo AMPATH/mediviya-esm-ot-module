@@ -1,7 +1,7 @@
 import useSWR from "swr"
 import { openmrsFetch } from "@openmrs/esm-framework"
 
-import { ISurgicalBlock } from "../utils/types"
+import { type ISurgicalBlock } from "../utils/types"
 import { baseApiUrl } from "../utils/constants"
 
 export const useSurgicalBlockById = (id: string | null) => {

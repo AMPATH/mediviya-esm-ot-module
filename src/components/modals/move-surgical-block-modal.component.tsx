@@ -128,6 +128,7 @@ const MoveSurgicalBlockModal: React.FC<MoveSurgicalBlockModalProps> = ({
     return surgicalBlocks
       .filter((block) => dayjs(block.startDatetime).format('YYYY-MM-DD') === targetDateStr)
       .filter((block) => checkBlockAvailability(block, estTimeMinutes));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [surgicalBlocks, selectedDate, estTimeMinutes, appointmentUuid]);
 
   const canSubmit = !!selectedDate && !!destinationBlockUuid && !isUpdating;
@@ -176,6 +177,7 @@ const MoveSurgicalBlockModal: React.FC<MoveSurgicalBlockModalProps> = ({
     } else {
       setOtFreeze(handleFreeze(currentStartDatetime, otFreezeWindowDaysInAdvance));
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

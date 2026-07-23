@@ -1,7 +1,7 @@
 import useSWRMutation from 'swr/mutation';
 import { openmrsFetch } from '@openmrs/esm-framework';
 
-import { ISurgicalAppointment } from '../utils/types';
+import { type ISurgicalAppointment } from '../utils/types';
 import { baseApiUrl } from '../utils/constants';
 
 export function useEditSurgicalAppointment(surgicalAppointmentId: string) {

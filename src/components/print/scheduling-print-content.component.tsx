@@ -6,7 +6,7 @@ import { useSurgicalBlocks } from '../../hooks/useSurgicalBlocks';
 import { PeriodEnum } from '../../utils/constants';
 import { buildSchedulingRows, formatSchedulingPrintDateRange } from '../../utils/schedulingRows';
 import { filterSurgicalBlocks } from '../../utils/schedulingFilters';
-import { IFilters } from '../../utils/types';
+import { type IFilters } from '../../utils/types';
 import styles from './scheduling-print-content.scss';
 
 interface SchedulingPrintContentProps {

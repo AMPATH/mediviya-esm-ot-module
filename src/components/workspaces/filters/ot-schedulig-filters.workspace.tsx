@@ -13,7 +13,7 @@ import { useProviders } from '../../../hooks/useProviders';
 import SelectedPatient from '../../selected-patient/selected-patient.component';
 
 import styles from './ot-scheduling-filters.scss';
-import { IFilterOption, IFilters } from '../../../utils/types';
+import { type IFilterOption, type IFilters } from '../../../utils/types';
 import { normalizeFilterItems } from '../../../utils/schedulingFilters';
 
 interface OtSchedulingFiltersProps extends DefaultWorkspaceProps {
@@ -65,6 +65,7 @@ const OtSchedulingFilters: React.FC<OtSchedulingFiltersProps> = ({ closeWorkspac
     if (workspaceState.filters?.patient) {
       setPatientId(workspaceState.filters?.patient?.uuid);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

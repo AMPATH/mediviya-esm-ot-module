@@ -1,5 +1,5 @@
-import { Location, OpenmrsResource, Patient, PatientIdentifier, Person } from "@openmrs/esm-framework";
-import { SurgicalAppointmentStatusEnum } from "./constants";
+import { type Location, type OpenmrsResource, Patient, type PatientIdentifier, type Person } from "@openmrs/esm-framework";
+import { type SurgicalAppointmentStatusEnum } from "./constants";
 
 export interface ISchedulingRowData {
   id: string;
@@ -24,7 +24,7 @@ export interface ISchedulingRowData {
   bedLocation: string;
   bedNumber: string;
   actions: React.ReactElement<unknown, string | React.JSXElementConstructor<unknown>>;
-};
+}
 
 export interface AddActualTimeModalPayload {
   appointmentUuid?: string;

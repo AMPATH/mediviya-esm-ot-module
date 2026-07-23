@@ -1,5 +1,5 @@
 import { normalizeFilterItems } from './schedulingFilters';
-import { IFilterOption, IFilters } from './types';
+import { type IFilterOption, type IFilters } from './types';
 
 export const emptySchedulingFilters: IFilters = {
   surgeon: [],

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConfig } from '@openmrs/esm-framework';
-import { TFunction } from 'i18next';
-import { useForm, Controller, FieldErrors } from 'react-hook-form';
+import { type TFunction } from 'i18next';
+import { useForm, Controller, type FieldErrors } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { launchWorkspace, navigate, showModal, showSnackbar, useStore } from '@openmrs/esm-framework';
 import {
@@ -31,8 +31,8 @@ import {
 import { Add, Save, Information } from '@carbon/react/icons';
 
 import { formatWithOffset } from '../../utils/dateUtils';
-import { ISurgicalAppointment, ISurgicalBlock } from '../../utils/types';
-import { surgicalBlockSchema, SurgicalBlockFormData } from '../../schemas/surgicalBlock.schema';
+import { type ISurgicalAppointment, type ISurgicalBlock } from '../../utils/types';
+import { surgicalBlockSchema, type SurgicalBlockFormData } from '../../schemas/surgicalBlock.schema';
 import { useProviders } from '../../hooks/useProviders';
 import { useLocations } from '../../hooks/useLocations';
 import { useCreateSurgicalBlock } from '../../hooks/useCreateSurgicalBlock';
@@ -238,6 +238,7 @@ const NewSurgicalBlockView: React.FC<NewSurgicalBlockViewProps> = ({ isOtAdmin, 
       return;
     }
     setOtFreeze(handleFreeze((surgicalBlock || createdBlock)?.startDatetime, otFreezeWindowDaysInAdvance));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEdit, isOtAdmin, surgicalBlock, createdBlock, setOtFreeze]);
 
   return (

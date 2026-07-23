@@ -25,7 +25,7 @@ export enum FetchMethodEnum {
 
 export enum SurgicalAppointmentInputTypeEnum {
   string = 'java.lang.String',
-  number = 'java.lang.String',
+  number = 'java.lang.Integer',
   provider = 'org.openmrs.Provider',
 }
 

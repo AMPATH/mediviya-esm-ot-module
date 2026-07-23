@@ -1,7 +1,7 @@
 import { openmrsFetch, restBaseUrl } from '@openmrs/esm-framework';
 import useSWR from 'swr';
 
-import { IProvider } from '../utils/types';
+import { type IProvider } from '../utils/types';
 
 export function useProviders() {
   const apiUrl = `${restBaseUrl}/provider`;

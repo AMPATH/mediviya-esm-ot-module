@@ -1,4 +1,4 @@
-import { IFilterOption, IFilters, ISurgicalAppointment, ISurgicalBlock } from './types';
+import { type IFilterOption, type IFilters, type ISurgicalAppointment, type ISurgicalBlock } from './types';
 
 const normalizeText = (value?: string | null): string => String(value || '').trim().toLowerCase();
 
