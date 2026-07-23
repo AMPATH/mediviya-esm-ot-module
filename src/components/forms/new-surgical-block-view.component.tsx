@@ -33,8 +33,8 @@ import { Add, Save, Information } from '@carbon/react/icons';
 import { formatWithOffset } from '../../utils/dateUtils';
 import { type ISurgicalAppointment, type ISurgicalBlock } from '../../utils/types';
 import { surgicalBlockSchema, type SurgicalBlockFormData } from '../../schemas/surgicalBlock.schema';
-import { useProviders } from '../../hooks/useProviders';
 import { useLocations } from '../../hooks/useLocations';
+import ProviderSearchCombobox from '../common/provider-search-combobox.component';
 import { useCreateSurgicalBlock } from '../../hooks/useCreateSurgicalBlock';
 import { useEditSurgicalBlock } from '../../hooks/useEditSurgicalBlock';
 
@@ -53,7 +53,6 @@ interface NewSurgicalBlockViewProps {
 const NewSurgicalBlockView: React.FC<NewSurgicalBlockViewProps> = ({ isOtAdmin, isEdit, surgicalBlock }) => {
   const { t } = useTranslation();
   const { otFreezeWindowDaysInAdvance } : Config = useConfig();
-  const { providers, isLoading: isProvidersLoading } = useProviders();
   const { locations, isLoading: isLocationsLoading } = useLocations();
   const { createSurgicalBlock, isCreating, error: createError } = useCreateSurgicalBlock();
   const { editSurgicalBlock, isEditing, error: editError } = useEditSurgicalBlock(surgicalBlock?.uuid);
@@ -290,28 +289,26 @@ const NewSurgicalBlockView: React.FC<NewSurgicalBlockViewProps> = ({ isOtAdmin, 
                       name="surgeon"
                       control={control}
                       render={({ field }) => (
-                        <Select
+                        <ProviderSearchCombobox
                           id="surgeon-select"
-                          labelText={
+                          titleText={
                             <label className={styles.labelColumn}>
                               {t('surgeon')} <span className={styles.requiredStar}>*</span>
                             </label>
                           }
-                          required
                           className={styles.inputColumn}
-                          {...field}
+                          placeholder={t('select-surgeon')}
+                          value={field.value}
+                          onChange={field.onChange}
+                          onBlur={field.onBlur}
+                          initialProvider={
+                            surgicalBlock?.provider?.uuid
+                              ? { uuid: surgicalBlock.provider.uuid, display: surgicalBlock.provider.display }
+                              : null
+                          }
                           invalid={!!errors.surgeon}
                           invalidText={errors.surgeon?.message as string}
-                        >
-                          <SelectItem value="" text={t('select-surgeon')} />
-                          {isProvidersLoading ? (
-                            <SelectItem value="" text={t('loading')} disabled />
-                          ) : (
-                            providers.map((provider) => (
-                              <SelectItem key={provider.uuid} value={provider.uuid} text={provider.display} />
-                            ))
-                          )}
-                        </Select>
+                        />
                       )}
                     />
                   </div>
