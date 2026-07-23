@@ -1,9 +1,9 @@
 import useSWR from "swr";
 import { openmrsFetch } from "@openmrs/esm-framework";
 
-import { baseApiUrl, PeriodEnum } from "../utils/constants";
+import { baseApiUrl, type PeriodEnum } from "../utils/constants";
 import { evaluateCalendarDates } from "../utils/helpers";
-import { ISurgicalBlock } from "../utils/types";
+import { type ISurgicalBlock } from "../utils/types";
 import { useMemo } from "react";
 
 export const useSurgicalBlocks = (forDate: string, period: PeriodEnum) => {

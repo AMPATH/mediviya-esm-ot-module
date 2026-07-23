@@ -1,4 +1,4 @@
-import { IProvider, ISchedulingRowData, ISurgicalAppointment, ISurgicalBlock } from './types';
+import { type IProvider, type ISchedulingRowData, type ISurgicalAppointment, type ISurgicalBlock } from './types';
 import { formatDate, formatDuration, formatMinutes, formatTime } from './helpers';
 
 export type SchedulingRowSource = Omit<ISchedulingRowData, 'actions'> & {

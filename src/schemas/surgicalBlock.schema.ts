@@ -107,7 +107,8 @@ function combineDateAndTime(date: Date, timeStr: string, ampm: string): Date {
     return date;
   }
 
-  let [hours, minutes] = timeStr.split(':').map(Number);
+  const [rawHours, minutes] = timeStr.split(':').map(Number);
+  let hours = rawHours;
 
   if (isNaN(hours) || isNaN(minutes)) {
     return date;

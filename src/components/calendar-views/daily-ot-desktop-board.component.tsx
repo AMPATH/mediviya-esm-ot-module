@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { CalendarDetailsModalPayload, ISurgicalBlock } from '../../utils/types';
-import { CalendarLaneDefinition, formatTimelineTick } from './daily-ot-calendar-view.utils';
+import { type CalendarDetailsModalPayload, type ISurgicalBlock } from '../../utils/types';
+import { type CalendarLaneDefinition, formatTimelineTick } from './daily-ot-calendar-view.utils';
 import DailyOtBlockCard from './daily-ot-block-card.component';
 import styles from './daily-ot-calendar-view.scss';
 

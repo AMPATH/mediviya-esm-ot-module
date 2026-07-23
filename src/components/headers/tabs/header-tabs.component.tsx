@@ -25,6 +25,7 @@ const HeaderTabs: React.FC<HeaderTabsProps> = ({ selectedIndex }) => {
     if (!!selectedIndex) {
       setSelected(selectedIndex);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
   return (

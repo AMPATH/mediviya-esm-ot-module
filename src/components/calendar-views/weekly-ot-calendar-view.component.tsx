@@ -6,7 +6,7 @@ import dayjs from 'dayjs';
 import { useLocations } from '../../hooks/useLocations';
 import { useSurgicalBlocks } from '../../hooks/useSurgicalBlocks';
 import { PeriodEnum } from '../../utils/constants';
-import { CalendarDetailsModalPayload, IFilters, ISurgicalBlock } from '../../utils/types';
+import { type CalendarDetailsModalPayload, type IFilters, type ISurgicalBlock } from '../../utils/types';
 import { filterSurgicalBlocks } from '../../utils/schedulingFilters';
 import styles from './daily-ot-calendar-view.scss';
 import {

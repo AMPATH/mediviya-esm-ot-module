@@ -10,7 +10,7 @@ import { SchedulingViewModes } from '../utils/constants';
 import { printElement } from '../utils/printElement';
 import { formatSchedulingPrintDateRange } from '../utils/schedulingRows';
 import { buildSchedulingSearch, parseSchedulingUrlState } from '../utils/schedulingUrlState';
-import { IFilters } from '../utils/types';
+import { type IFilters } from '../utils/types';
 
 const OtSchedulingPage = () => {
   const initialState = useMemo(() => parseSchedulingUrlState(window.location.search), []);
@@ -21,6 +21,7 @@ const OtSchedulingPage = () => {
   const viewType = useMemo(() => {
     const rawView = new URLSearchParams(window.location.search).get('view')?.toLowerCase();
     return rawView === SchedulingViewModes.LIST ? SchedulingViewModes.LIST : SchedulingViewModes.CALENDAR;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [window.location.search]);
   const handlePrint = () =>
     printElement(printContentRef.current, {

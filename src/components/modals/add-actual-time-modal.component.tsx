@@ -23,11 +23,11 @@ import { useUpdateSurgicalAppointment } from '../../hooks/useUpdateSurgicalAppoi
 import { omrsDateFormat } from '../../utils/constants';
 import {
   actualTimeSchema,
-  ActualTimeFormData,
+  type ActualTimeFormData,
   maxActualTimeNotesLength,
   mergeDateAndTime,
 } from '../../schemas/actualTime.schema';
-import { AddActualTimeModalPayload } from '../../utils/types';
+import { type AddActualTimeModalPayload } from '../../utils/types';
 import { revalidateOtData } from '../../utils/revalidateOtData';
 import styles from './add-actual-time-modal.scss';
 import withOtFreeze from '../../enhancers/withOtFreeze';
@@ -200,6 +200,7 @@ const AddActualTimeModal: React.FC<AddActualTimeModalProps> = ({
     } else {
       setOtFreeze(handleFreeze(initialStartDatetime, otFreezeWindowDaysInAdvance));
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

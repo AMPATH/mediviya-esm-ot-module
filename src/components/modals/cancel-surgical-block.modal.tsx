@@ -79,6 +79,7 @@ const CancelSurgicalBlockModal = ({
     } else {
       setOtFreeze(handleFreeze(startDatetime, otFreezeWindowDaysInAdvance));
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

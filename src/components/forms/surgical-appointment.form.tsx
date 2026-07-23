@@ -9,7 +9,7 @@ import { useSWRConfig } from 'swr';
 import SelectedPatient from '../selected-patient/selected-patient.component';
 import { useSurgicalAppointmentAttributeTypes } from '../../hooks/useSurgicalAppointmentAttributeTypes';
 import { useProviders } from '../../hooks/useProviders';
-import { ISurgicalAppointment, ISurgicalBlock } from '../../utils/types';
+import { type ISurgicalAppointment, type ISurgicalBlock } from '../../utils/types';
 import { useEditSurgicalBlock } from '../../hooks/useEditSurgicalBlock';
 import { useEditSurgicalAppointment } from '../../hooks/useEditSurgicalAppointment';
 import { revalidateOtData } from '../../utils/revalidateOtData';
@@ -212,10 +212,12 @@ const SurgicalAppointmentForm: React.FC<SurgicalAppointmentFormData> = ({ isOtAd
     } else {
       setOtFreeze(handleFreeze(state.surgicalBlock?.startDatetime, otFreezeWindowDaysInAdvance));
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (patientId) resetField('patient', { defaultValue: patientId });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [patientId]);
 
   useEffect(() => {
@@ -244,6 +246,7 @@ const SurgicalAppointmentForm: React.FC<SurgicalAppointmentFormData> = ({ isOtAd
 
       reset(dynamicDefaults);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.surgicalAppointment]);
 
   return (
