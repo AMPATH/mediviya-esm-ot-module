@@ -1,5 +1,5 @@
 {
-  "name": "@openmrs/mediviya-esm-operation-theater-module",
+  "name": "@ampath/mediviya-esm-operation-theater-module",
   "version": "2.0.914",
   "license": "MPL-2.0",
   "description": "Mediviya Care Operation Theater Module - OpenMRS Microfrontend",
@@ -11,6 +11,7 @@
     "serve": "webpack serve --mode=development",
     "build": "webpack --mode production",
     "analyze": "webpack --mode=production --env analyze=true",
+    "dev": "openmrs develop --backend=https://kibana.ampath.or.ke --api-url=/openmrs --config-url=https://ngx.ampath.or.ke/o3-config.json --port=9000",
     "lint": "eslint src --ext js,jsx,ts,tsx --max-warnings 0",
     "prettier": "prettier --write \"src/**/*.{ts,tsx}\" --list-different",
     "typescript": "tsc",
