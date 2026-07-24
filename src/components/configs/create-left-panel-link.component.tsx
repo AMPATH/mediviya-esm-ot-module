@@ -17,6 +17,7 @@ function DashboardExtension({ name, title, slot }: DashboardLinkConfig) {
     const pathArray = location.pathname.split('/home');
     const lastElement = pathArray[pathArray.length - 1];
     return decodeURIComponent(lastElement);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
   return (

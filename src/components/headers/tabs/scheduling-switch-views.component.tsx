@@ -25,6 +25,7 @@ const SchedulingSwitchViews: React.FC = () => {
 
   useEffect(() => {
     setSelected(getSelectedIndex());
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [window.location.search]);
 
   return (

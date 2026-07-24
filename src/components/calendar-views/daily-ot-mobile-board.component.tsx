@@ -1,10 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { CalendarDetailsModalPayload, ISurgicalBlock } from '../../utils/types';
+import { type CalendarDetailsModalPayload, type ISurgicalBlock } from '../../utils/types';
 import {
   asKeyboardButton,
-  CalendarLaneDefinition,
+  type CalendarLaneDefinition,
   getBlockAppointments,
 } from './daily-ot-calendar-view.utils';
 import DailyOtAppointmentChip from './daily-ot-appointment-chip.component';

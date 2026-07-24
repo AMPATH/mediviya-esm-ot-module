@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { CalendarDetailsModalPayload, ISurgicalAppointment, ISurgicalBlock } from '../../utils/types';
+import { type CalendarDetailsModalPayload, type ISurgicalAppointment, type ISurgicalBlock } from '../../utils/types';
 import {
   getActualTimeLabel,
   getEstimatedTimeLabel,

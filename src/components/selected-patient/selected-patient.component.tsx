@@ -27,6 +27,7 @@ const SelectedPatient: React.FC<SelectedPatientProps> = ({
     if (setPatient && patient) {
       setPatient(patient);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [patient]);
 
   return (

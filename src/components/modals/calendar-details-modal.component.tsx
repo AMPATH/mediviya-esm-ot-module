@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
 
 import { formatDate, formatDuration, formatTime } from '../../utils/helpers';
-import { AddActualTimeModalPayload, CalendarDetailsModalPayload } from '../../utils/types';
+import { type AddActualTimeModalPayload, type CalendarDetailsModalPayload } from '../../utils/types';
 import {
   getAppointmentAttributeMap,
   getAppointmentPlannedRange,

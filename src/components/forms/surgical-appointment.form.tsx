@@ -2,14 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConfig } from '@openmrs/esm-framework';
 import { Controller, useForm } from 'react-hook-form';
-import { Button, Form, Select, SelectItem, Stack, TextInput } from '@carbon/react';
+import { Button, Form, Stack, TextInput } from '@carbon/react';
 import { ExtensionSlot, showSnackbar, useStore } from '@openmrs/esm-framework';
 import { useSWRConfig } from 'swr';
 
 import SelectedPatient from '../selected-patient/selected-patient.component';
+import ProviderSearchCombobox from '../common/provider-search-combobox.component';
 import { useSurgicalAppointmentAttributeTypes } from '../../hooks/useSurgicalAppointmentAttributeTypes';
-import { useProviders } from '../../hooks/useProviders';
-import { ISurgicalAppointment, ISurgicalBlock } from '../../utils/types';
+import { type ISurgicalAppointment, type ISurgicalBlock } from '../../utils/types';
 import { useEditSurgicalBlock } from '../../hooks/useEditSurgicalBlock';
 import { useEditSurgicalAppointment } from '../../hooks/useEditSurgicalAppointment';
 import { revalidateOtData } from '../../utils/revalidateOtData';
@@ -40,7 +40,6 @@ const SurgicalAppointmentForm: React.FC<SurgicalAppointmentFormData> = ({ isOtAd
   const { mutate } = useSWRConfig();
 
   const { data: surgicalAppointmentAttributes } = useSurgicalAppointmentAttributeTypes();
-  const { providers } = useProviders();
 
   const { editSurgicalBlock, error: editError } = useEditSurgicalBlock(state.surgicalBlock?.uuid);
   const { editSurgicalAppointment, error: editAppointmentError } = useEditSurgicalAppointment(
@@ -212,10 +211,12 @@ const SurgicalAppointmentForm: React.FC<SurgicalAppointmentFormData> = ({ isOtAd
     } else {
       setOtFreeze(handleFreeze(state.surgicalBlock?.startDatetime, otFreezeWindowDaysInAdvance));
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (patientId) resetField('patient', { defaultValue: patientId });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [patientId]);
 
   useEffect(() => {
@@ -244,6 +245,7 @@ const SurgicalAppointmentForm: React.FC<SurgicalAppointmentFormData> = ({ isOtAd
 
       reset(dynamicDefaults);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.surgicalAppointment]);
 
   return (
@@ -288,13 +290,14 @@ const SurgicalAppointmentForm: React.FC<SurgicalAppointmentFormData> = ({ isOtAd
                       defaultValue=""
                       render={({ field }) => {
                         return (
-                          <Select id={`select-${attr.name}`} labelText={t(attr.name, attr.name)} {...field}>
-                            <SelectItem key="default" value="" text={t(attr.name, attr.name)} />
-                            {providers &&
-                              providers.map((provider) => (
-                                <SelectItem key={provider.uuid} value={provider.uuid} text={provider.display} />
-                              ))}
-                          </Select>
+                          <ProviderSearchCombobox
+                            id={`select-${attr.name}`}
+                            titleText={t(attr.name, attr.name)}
+                            placeholder={t('searchProvider', 'Search for a provider')}
+                            value={field.value}
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                          />
                         );
                       }}
                     />

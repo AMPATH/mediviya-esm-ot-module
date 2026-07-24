@@ -1,12 +1,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { TFunction } from 'i18next';
+import { type TFunction } from 'i18next';
 import { Button, DatePicker, DatePickerInput, IconButton, Stack } from '@carbon/react';
 import { ArrowLeft, ArrowRight, Filter, Printer } from '@carbon/react/icons';
 import { launchWorkspace, navigate } from '@openmrs/esm-framework';
 
 import styles from './scheduling-header-filters.scss';
-import { IFilters } from '../../utils/types';
+import { type IFilters } from '../../utils/types';
 import { countActiveSchedulingFilters } from '../../utils/schedulingUrlState';
 import SchedulingSwitchViews from './tabs/scheduling-switch-views.component';
 

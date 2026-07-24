@@ -39,6 +39,8 @@
   "select-surgeon": "Select Surgeon",
   "select-location": "Select Room",
   "location": "Room",
+  "searchSurgeon": "Search for a surgeon",
+  "searchProvider": "Search for a provider",
   "start-date-time": "Start Date-Time",
   "end-date-time": "End Date-Time",
   "cancel-block": "Cancel Block",

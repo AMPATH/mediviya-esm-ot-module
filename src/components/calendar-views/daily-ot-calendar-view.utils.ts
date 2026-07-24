@@ -3,7 +3,7 @@ import dayjs from 'dayjs';
 
 import { SurgicalAppointmentStatusEnum } from '../../utils/constants';
 import { formatDuration, formatMinutes, formatTime } from '../../utils/helpers';
-import { ISurgicalAppointment, ISurgicalBlock } from '../../utils/types';
+import { type ISurgicalAppointment, type ISurgicalBlock } from '../../utils/types';
 
 export const MAX_VISIBLE_OT_LANES = 3;
 export const DEFAULT_START_HOUR = 6;

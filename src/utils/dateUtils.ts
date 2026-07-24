@@ -15,7 +15,8 @@ export function formatWithOffset(date: Date, time?: string, ampm?: string): stri
   let dateTime = dayjs(date);
 
   if (time) {
-    let [hours, minutes] = time.split(':').map(Number);
+    const [rawHours, minutes] = time.split(':').map(Number);
+    let hours = rawHours;
     if (ampm === 'PM' && hours < 12) hours += 12;
     if (ampm === 'AM' && hours === 12) hours = 0;
 
@@ -32,7 +33,8 @@ export function formatWithOffset(date: Date, time?: string, ampm?: string): stri
  * @returns ISO datetime string
  */
 export function combineDateAndTime(date: Date, timeStr: string, ampm?: string): string {
-  let [hours, minutes] = timeStr.split(':').map(Number);
+  const [rawHours, minutes] = timeStr.split(':').map(Number);
+  let hours = rawHours;
 
   if (ampm === 'PM' && hours < 12) hours += 12;
   if (ampm === 'AM' && hours === 12) hours = 0;
