@@ -27,6 +27,9 @@ COPY --from=frontend /etc/nginx/nginx.conf /etc/nginx/nginx.conf
 COPY --from=frontend /usr/share/nginx/html/ /usr/share/nginx/html/
 COPY --from=frontend /usr/local/bin/startup.sh /usr/local/bin/startup.sh
 RUN chmod +x /usr/local/bin/startup.sh
+# nginx prefers pre-compressed .br/.gz files, which would shadow the importmap and
+# routes registry assembled below, so drop the frontend image's compressed copies
+RUN rm -f /usr/share/nginx/html/importmap.json.* /usr/share/nginx/html/routes.registry.json.*
 
 COPY --from=dev /app/spa/ /usr/share/nginx/html/
 
