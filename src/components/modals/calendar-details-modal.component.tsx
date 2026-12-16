@@ -1,5 +1,5 @@
 import React from 'react';
-import { launchWorkspace, navigate, showModal } from '@openmrs/esm-framework';
+import { launchWorkspace2, navigate, showModal } from '@openmrs/esm-framework';
 import { Button, ModalBody, ModalFooter, ModalHeader } from '@carbon/react';
 import { useTranslation } from 'react-i18next';
 import dayjs from 'dayjs';
@@ -134,13 +134,9 @@ const CalendarDetailsModal: React.FC<CalendarDetailsModalProps> = ({
     }
 
     closeAndOpen(() => {
-      launchWorkspace('add-surgical-appointment-workspace', {
-        initialQuery: '',
-        workspaceTitle: t('add-surgery', 'Add Surgery'),
-        state: {
-          surgicalBlock: block,
-          surgicalAppointment: appointment,
-        },
+      launchWorkspace2('add-surgical-appointment-workspace', {
+        surgicalBlock: block,
+        surgicalAppointment: appointment,
       });
     });
   };

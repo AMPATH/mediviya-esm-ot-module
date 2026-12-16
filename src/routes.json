@@ -22,20 +22,33 @@
       "slot": "ot-scheduling-slot"
     }
   ],
-  "workspaces": [
+  "workspaceGroups2": [
+    {
+      "name": "ot-scheduling-group",
+      "closeable": true
+    }
+  ],
+  "workspaceWindows2": [
+    {
+      "name": "ot-scheduling-filters-window",
+      "group": "ot-scheduling-group"
+    },
+    {
+      "name": "ot-surgical-appointment-window",
+      "group": "ot-scheduling-group",
+      "width": "wider"
+    }
+  ],
+  "workspaces2": [
     {
       "name": "ot-scheduling-filters-workspace",
       "component": "otSchedulingFiltersWorkspace",
-      "title": "Scheduling Filters",
-      "type": "ot-scheduling",
-      "groups": ["ot-scheduling-group"]
+      "window": "ot-scheduling-filters-window"
     },
     {
       "name": "add-surgical-appointment-workspace",
       "component": "addSurgicalAppointmentWorkspace",
-      "title": "Add Surgery",
-      "type": "ot-scheduling",
-      "groups": ["ot-scheduling-group"]
+      "window": "ot-surgical-appointment-window"
     }
   ],
   "modals": [

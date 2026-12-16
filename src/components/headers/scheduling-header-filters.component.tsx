@@ -1,9 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { type TFunction } from 'i18next';
 import { Button, DatePicker, DatePickerInput, IconButton, Stack } from '@carbon/react';
 import { ArrowLeft, ArrowRight, Filter, Printer } from '@carbon/react/icons';
-import { launchWorkspace, navigate } from '@openmrs/esm-framework';
+import { launchWorkspace2, navigate } from '@openmrs/esm-framework';
 
 import styles from './scheduling-header-filters.scss';
 import { type IFilters } from '../../utils/types';
@@ -48,14 +47,10 @@ const SchedulingHeaderFilters: React.FC<ISchedulingHeaderFilters> = ({
     setSelectedDate(newDate);
   };
 
-  const launchFilters = (t: TFunction<'translation', undefined>) => {
-    launchWorkspace('ot-scheduling-filters-workspace', {
-      initialQuery: '',
-      workspaceTitle: t('scheduling-filters', 'Scheduling Filters'),
-      state: {
-        filters,
-        setFilters,
-      },
+  const launchFilters = () => {
+    launchWorkspace2('ot-scheduling-filters-workspace', {
+      filters,
+      setFilters,
     });
   };
 
@@ -64,7 +59,7 @@ const SchedulingHeaderFilters: React.FC<ISchedulingHeaderFilters> = ({
       <Stack orientation="horizontal" gap={3}>
         <div className={styles['new-surgical-block-button']}>
           <Button
-            onClick={() => launchFilters(t)}
+            onClick={launchFilters}
             kind="tertiary"
             size="md"
             renderIcon={() => <Filter alignmentBaseline="middle" />}

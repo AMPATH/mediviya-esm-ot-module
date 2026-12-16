@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, FilterableMultiSelect, Form, Stack } from '@carbon/react';
-import {
-  type DefaultWorkspaceProps,
-  ExtensionSlot,
-  usePatient,
-} from '@openmrs/esm-framework';
+import { ExtensionSlot, usePatient, Workspace2, type Workspace2DefinitionProps } from '@openmrs/esm-framework';
 import { Controller, useForm } from 'react-hook-form';
 
 import { useLocations } from '../../../hooks/useLocations';
@@ -16,14 +12,15 @@ import styles from './ot-scheduling-filters.scss';
 import { type IFilterOption, type IFilters } from '../../../utils/types';
 import { normalizeFilterItems } from '../../../utils/schedulingFilters';
 
-interface OtSchedulingFiltersProps extends DefaultWorkspaceProps {
-  state: {
-    filters: IFilters;
-    setFilters: React.Dispatch<React.SetStateAction<IFilters>>;
-  };
+export interface OtSchedulingFiltersWorkspaceProps {
+  filters: IFilters;
+  setFilters: React.Dispatch<React.SetStateAction<IFilters>>;
 }
 
-const OtSchedulingFilters: React.FC<OtSchedulingFiltersProps> = ({ closeWorkspace, state: workspaceState }) => {
+const OtSchedulingFilters: React.FC<Workspace2DefinitionProps<OtSchedulingFiltersWorkspaceProps>> = ({
+  closeWorkspace,
+  workspaceProps: workspaceState,
+}) => {
   const { t } = useTranslation();
 
   const { locations } = useLocations();
@@ -58,7 +55,7 @@ const OtSchedulingFilters: React.FC<OtSchedulingFiltersProps> = ({ closeWorkspac
       patient: nextPatient,
       status: normalizeFilterItems(data?.status),
     });
-    closeWorkspace();
+    closeWorkspace({ discardUnsavedChanges: true });
   };
 
   useEffect(() => {
@@ -69,7 +66,7 @@ const OtSchedulingFilters: React.FC<OtSchedulingFiltersProps> = ({ closeWorkspac
   }, []);
 
   return (
-    <div>
+    <Workspace2 title={t('scheduling-filters', 'Scheduling Filters')}>
       <Form onSubmit={handleSubmit(onSubmit)}>
         <Stack className={styles.formWrapper} gap={6}>
           {!patientId ? (
@@ -161,7 +158,7 @@ const OtSchedulingFilters: React.FC<OtSchedulingFiltersProps> = ({ closeWorkspac
           </Stack>
         </Stack>
       </Form>
-    </div>
+    </Workspace2>
   );
 };
 
