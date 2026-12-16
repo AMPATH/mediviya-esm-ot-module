@@ -21,8 +21,8 @@ module.exports = {
     '\\.(s?css)$': 'identity-obj-proxy',
     '^lodash-es/(.*)$': 'lodash/$1',
     'lodash-es': 'lodash',
-    '^dexie$': require.resolve('dexie'),
     '^dayjs$': require.resolve('dayjs'),
+    ...optionalModuleMapping('dexie'),
   },
   setupFilesAfterEnv: [path.resolve(__dirname, 'tools', 'setup-tests.ts')],
   testPathIgnorePatterns: [path.resolve(__dirname, 'e2e')],
@@ -31,3 +31,11 @@ module.exports = {
     url: 'http://localhost/',
   },
 };
+
+function optionalModuleMapping(moduleName) {
+  try {
+    return { [`^${moduleName}$`]: require.resolve(moduleName) };
+  } catch {
+    return {};
+  }
+}

@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useConfig } from '@openmrs/esm-framework';
-import { type TFunction } from 'i18next';
 import { useForm, Controller, type FieldErrors } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { launchWorkspace, navigate, showModal, showSnackbar, useStore } from '@openmrs/esm-framework';
+import { launchWorkspace2, navigate, showModal, showSnackbar, useStore } from '@openmrs/esm-framework';
 import {
   Button,
   DatePicker,
@@ -81,24 +80,16 @@ const NewSurgicalBlockView: React.FC<NewSurgicalBlockViewProps> = ({ isOtAdmin, 
     },
   });
 
-  const launchAddSurgeryWorkspace = (t: TFunction<'translation'>) => {
-    launchWorkspace('add-surgical-appointment-workspace', {
-      initialQuery: '',
-      workspaceTitle: t('add-surgery', 'Add Surgery'),
-      state: {
-        surgicalBlock: surgicalBlock || createdBlock,
-      },
+  const launchAddSurgeryWorkspace = () => {
+    launchWorkspace2('add-surgical-appointment-workspace', {
+      surgicalBlock: surgicalBlock || createdBlock,
     });
   };
 
-  const launchEditSurgeryWorkspace = (t: TFunction<'translation'>, surgicalAppointment: ISurgicalAppointment) => {
-    launchWorkspace('add-surgical-appointment-workspace', {
-      initialQuery: '',
-      workspaceTitle: t('add-surgery', 'Add Surgery'),
-      state: {
-        surgicalBlock,
-        surgicalAppointment,
-      },
+  const launchEditSurgeryWorkspace = (surgicalAppointment: ISurgicalAppointment) => {
+    launchWorkspace2('add-surgical-appointment-workspace', {
+      surgicalBlock,
+      surgicalAppointment,
     });
   };
 
@@ -106,7 +97,7 @@ const NewSurgicalBlockView: React.FC<NewSurgicalBlockViewProps> = ({ isOtAdmin, 
     const isStep1Valid = await trigger();
 
     if (isStep1Valid) {
-      launchAddSurgeryWorkspace(t);
+      launchAddSurgeryWorkspace();
     }
   };
 
@@ -570,7 +561,7 @@ const NewSurgicalBlockView: React.FC<NewSurgicalBlockViewProps> = ({ isOtAdmin, 
                                 size="sm"
                                 onClick={() => {
                                   if (otfreeze) return;
-                                  launchEditSurgeryWorkspace(t, surgery);
+                                  launchEditSurgeryWorkspace(surgery);
                                 }}
                               >
                                 {t('edit', 'Edit')}
